@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace FactoryAPI;
 
@@ -28,14 +29,14 @@ public partial class User
     public string HashPassword { get; set; } = null!;
 
     public int? IdRole { get; set; }
-
+[JsonIgnore]
     public virtual Brigade? IdBrigadesNavigation { get; set; }
-
+[JsonIgnore]
     public virtual Role? IdRoleNavigation { get; set; }
-
+[JsonIgnore]
     public virtual Workshop? IdWorkshopNavigation { get; set; }
-
+[JsonIgnore]
     public virtual ICollection<Journal> Journals { get; set; } = new List<Journal>();
-
+[JsonIgnore]
     public virtual ICollection<WorkOrder> WorkOrders { get; set; } = new List<WorkOrder>();
 }

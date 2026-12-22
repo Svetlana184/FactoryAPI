@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace FactoryAPI;
 
@@ -20,6 +21,6 @@ public partial class Material
     public decimal CostPerOne { get; set; }
 
     public string Postavshik { get; set; } = null!;
-
+[JsonIgnore]
     public virtual ICollection<MaterialsXRequest> MaterialsXRequests { get; set; } = new List<MaterialsXRequest>();
 }

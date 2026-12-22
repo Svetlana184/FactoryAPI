@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace FactoryAPI;
 
@@ -20,6 +21,6 @@ public partial class Journal
     public string? NewZnachenie { get; set; }
 
     public DateTime DateAndTimeOperation { get; set; }
-
+[JsonIgnore]
     public virtual User? IdUsersNavigation { get; set; }
 }

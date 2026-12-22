@@ -14,7 +14,6 @@ builder.Services.AddCors(o => o.AddPolicy("CorsPolicy", p => p.AllowAnyMethod()
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
 //добавление сваггера
 builder.Services.AddSwaggerGen();
 
@@ -24,17 +23,18 @@ builder.Services.AddDbContext<PostgresContext>(options =>
 
 //аутентификация
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(o =>
+    .AddJwtBearer( o =>
     {
         o.TokenValidationParameters = new TokenValidationParameters
         {
-            ValidateIssuer = true, ValidIssuer = AuthOptions.ISSUER,
-            ValidateAudience = true, ValidAudience = AuthOptions.AUDIENCE,
-            ValidateLifetime = true,
-            IssuerSigningKey = AuthOptions.GetSymmetricSecurityKey(),
+            ValidateIssuer = true,
+            ValidIssuer = AuthOptions.ISSUER,
+            ValidateAudience = true,
+            ValidAudience = AuthOptions.AUDIENCE,
             ValidateIssuerSigningKey = true,
+            IssuerSigningKey = AuthOptions.GetSymmetricSecurityKey()
         };
-});
+    });
 
 var app = builder.Build();
 
@@ -51,12 +51,14 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-// Health check
-app.MapGet("/", () => "Hello World!");
+//health check
+app.MapGet("/", ()=>"Hello API");
 
-app.MapPost("/api/login", async (User us, PostgresContext db) =>
+// авторизация
+app.MapPost("api/login", async (User us, PostgresContext db) =>
 {
-    User? user = await db.Users.FirstOrDefaultAsync(p => p.Email == us.Email && p.HashPassword == us.HashPassword);
+    User? user = await db.Users.FirstOrDefaultAsync(p => p.Email == us.Email && 
+        p.HashPassword == us.HashPassword);
 
     if (user == null) return Results.Unauthorized();
 
@@ -66,13 +68,14 @@ app.MapPost("/api/login", async (User us, PostgresContext db) =>
             audience: AuthOptions.AUDIENCE,
             claims: claims,
             expires: DateTime.UtcNow.Add(TimeSpan.FromMinutes(10)),
-            signingCredentials: new SigningCredentials(AuthOptions.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256));
+            signingCredentials: new SigningCredentials(AuthOptions.GetSymmetricSecurityKey(), 
+            SecurityAlgorithms.HmacSha256));
 
     var encoderJWT = new JwtSecurityTokenHandler().WriteToken(jwt);
     var response = new
     {
         access_token = encoderJWT,
-        username = us.Email
+        email = us.Email
     };
     return Results.Json(response);
 });

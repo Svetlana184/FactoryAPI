@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace FactoryAPI;
 
@@ -34,12 +35,12 @@ public partial class WorkOrder
     public int? DowntimeHours { get; set; }
 
     public string EquipmentNumber { get; set; } = null!;
-
+[JsonIgnore]
     public virtual Brigade Brigades { get; set; } = null!;
-
+[JsonIgnore]
     public virtual Equipment EquipmentNumberNavigation { get; set; } = null!;
-
+[JsonIgnore]
     public virtual ICollection<MaterialsXRequest> MaterialsXRequests { get; set; } = new List<MaterialsXRequest>();
-
+[JsonIgnore]
     public virtual User Users { get; set; } = null!;
 }
