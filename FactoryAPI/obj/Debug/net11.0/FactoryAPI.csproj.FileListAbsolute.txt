@@ -42,6 +42,9 @@ D:\test_jun\FactoryAPI\bin\Debug\net11.0\Newtonsoft.Json.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\Newtonsoft.Json.Bson.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\Npgsql.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\test_jun\FactoryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\test_jun\FactoryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\test_jun\FactoryAPI\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\System.CodeDom.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\System.Composition.AttributedModel.dll
 D:\test_jun\FactoryAPI\bin\Debug\net11.0\System.Composition.Convention.dll
@@ -127,6 +130,7 @@ D:\test_jun\FactoryAPI\obj\Debug\net11.0\FactoryAPI.AssemblyInfo.cs
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\FactoryAPI.csproj.CoreCompileInputs.cache
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\FactoryAPI.MvcApplicationPartsAssemblyInfo.cs
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\FactoryAPI.MvcApplicationPartsAssemblyInfo.cache
+D:\test_jun\FactoryAPI\obj\Debug\net11.0\FactoryAPI.sourcelink.json
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\rjimswa.dswa.cache.json
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
@@ -134,7 +138,7 @@ D:\test_jun\FactoryAPI\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\scopedcss\scopedcss.cache
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\scopedcss\bundle\FactoryAPI.styles.css
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\compressed\r19499elrh-{0}-rjdcloqhyr-rjdcloqhyr.gz
-D:\test_jun\FactoryAPI\obj\Debug\net11.0\compressed\1412r20vyt-{0}-844ml4qyl2-844ml4qyl2.gz
+D:\test_jun\FactoryAPI\obj\Debug\net11.0\compressed\1412r20vyt-{0}-5gp5lm2hcx-5gp5lm2hcx.gz
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\compressed\w73rctl5om-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\compressed\ybipkofb3y-{0}-s4lgjzma9z-s4lgjzma9z.gz
 D:\test_jun\FactoryAPI\obj\Debug\net11.0\staticwebassets.build.json
