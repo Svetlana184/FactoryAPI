@@ -95,7 +95,8 @@ app.MapPost("/api/login", async (User us, PostgresContext db) =>
         middle_name = user.MiddleName,
         surname = user.Surname,
         role = role?.Name,
-        workshop = workshop?.Name
+        workshop = workshop?.Name,
+        workshop_id = user.IdWorkshop
     };
     return Results.Json(response);
 });
